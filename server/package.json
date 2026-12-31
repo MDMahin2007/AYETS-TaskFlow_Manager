@@ -1,5 +1,5 @@
 {
-  "name": "taskflow-server",
+  "name": "taskflow-manager-server",
   "version": "1.0.0",
   "description": "TaskFlow Manager - Express + MongoDB backend",
   "main": "index.js",
