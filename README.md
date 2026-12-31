@@ -1,9 +1,6 @@
-# TaskFlow Manager - Full Stack MERN Application
+# TaskFlow Manager
 
-> **Assessment:** Job Sheet-1 | MERN Stack Web Development  
-> **Job Name:** Develop a TaskFlow Manager Application where a user can manage their daily tasks.  
-> **Author:** MERN Stack Student Developer  
-> **Status:** Production-Ready & 100% Compliant with Assessment Rubric
+Full-stack MERN task management application.
 
 ---
 
@@ -84,7 +81,7 @@
 ## 📁 Project Directory Structure
 
 ```
-TaskFlow_Manager/
+AYETS-TaskFlow_Manager/
 ├── README.md               # Project documentation & assessment report
 ├── README1.md              # Original Job Sheet-1 specifications
 ├── .gitignore              # Ignored files (node_modules, .env, dist)
@@ -129,8 +126,8 @@ TaskFlow_Manager/
 
 ### Step 1: Clone and Navigate
 ```bash
-git clone https://github.com/MDMahin2007/TaskFlow_Manager.git
-cd TaskFlow_Manager
+git clone https://github.com/MDMahin2007/AYETS-TaskFlow_Manager.git
+cd AYETS-TaskFlow_Manager
 ```
 
 ---
@@ -153,7 +150,7 @@ cd TaskFlow_Manager
    ```env
    PORT=5000
    MONGO_URI=your_mongodb_connection_string
-   CLIENT_ORIGIN=https://task-flow-manager-ten.vercel.app/
+   CLIENT_ORIGIN=http://localhost:5173
    ```
 
 4. Start the backend:
@@ -164,7 +161,7 @@ cd TaskFlow_Manager
    # Or standard start
    npm start
    ```
-   > Backend runs at: **`https://taskflow-ncms.onrender.com`**
+   > Backend runs locally at: `http://localhost:5000`
 
 ---
 
@@ -189,7 +186,7 @@ cd TaskFlow_Manager
    ```bash
    npm run dev
    ```
-   > Frontend runs at: **`https://task-flow-manager-ten.vercel.app/`**
+   > Frontend runs locally at: `http://localhost:5173`
 
 ---
 
@@ -354,19 +351,27 @@ As a dedicated MERN stack student, several production-grade improvements were im
 
 ## 🚢 Deployment Guide
 
-- **Backend (Render / Railway / Heroku):**
-  - Root directory: `server`
-  - Build command: `npm install`
-  - Start command: `node index.js`
-  - Environment Variables: `MONGO_URI`, `PORT`, `CLIENT_ORIGIN`
-- **Frontend (Vercel / Netlify):**
-  - Root directory: `client`
-  - Build command: `npm run build`
-  - Output directory: `dist`
-  - Environment Variable: `VITE_API_URL` (set to your deployed backend URL)
+The app's display name is **TaskFlow Manager**. Vercel and Render project/service
+names and generated URLs are managed in their dashboards, not by changing the
+repository files. Set the project/service name to `TaskFlow Manager` (or
+`taskflow-manager` if the provider requires a URL-safe slug). The generated URL
+may differ if that name is already taken.
+
+- **Render backend:** Set the root directory to `server`, build command to
+  `npm install`, and start command to `node index.js`. Configure `MONGO_URI`,
+  `PORT`, and `CLIENT_ORIGIN`; set `CLIENT_ORIGIN` to the actual Vercel frontend
+  URL shown in the Vercel dashboard.
+- **Vercel frontend:** Set the root directory to `client`, build command to
+  `npm run build`, and output directory to `dist`. Set `VITE_API_URL` to the
+  actual Render backend URL shown in the Render dashboard, then redeploy.
+- If the Render URL changes, update the fallback URL in `client/src/api.js` and
+  the proxy targets in `client/vite.config.js`. The Vercel frontend URL must
+  not be used as `VITE_API_URL`.
+- The GitHub repository name is separate. To rename it, use **Settings →
+  General → Repository name** (for example, `TaskFlow-Manager`); update the
+  clone URL above after GitHub completes the rename.
 
 ---
 
 ## 📜 License
 This project was created for educational assessment and portfolio demonstration purposes.
-"# AYETS-TaskFlow_Manager" 
