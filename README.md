@@ -2,7 +2,8 @@
 
 Full-stack MERN task management application.
 
-**Live frontend:** [TaskFlow Manager on Vercel](https://ayets-task-flow-manager-grkubpm2t-saruf.vercel.app)
+**Live frontend:** [TaskFlow Manager on Vercel](https://ayets-task-flow-manager.vercel.app/)
+**Live backend:** [TaskFlow Manager on Render](https://ayets-taskflow-manager.onrender.com/)
 
 ---
 
