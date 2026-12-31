@@ -2,6 +2,9 @@
 
 Full-stack MERN task management application.
 
+**Live frontend:** [TaskFlow Manager on Vercel](https://ayets-task-flow-manager.vercel.app/)
+**Live backend:** [TaskFlow Manager on Render](https://ayets-taskflow-manager.onrender.com/)
+
 ---
 
 ## 🌟 Executive Summary
@@ -10,31 +13,13 @@ Full-stack MERN task management application.
 
 ---
 
-## 📑 Rubric Compliance Matrix (`README1.md`)
+## ✨ Features
 
-| Assessment Section | Requirement | Implementation Details | Status |
-| :--- | :--- | :--- | :---: |
-| **Part A: Frontend** | 1. React app setup | Built with Vite for rapid HMR and optimized production bundling | ✅ Passed |
-| | 2. Tailwind CSS layout | Modern glassmorphism design, mobile-first responsive layout | ✅ Passed |
-| | 3. `TaskForm` Component | Input with character counter, loading spinner, client-side validation | ✅ Passed |
-| | 4. `TaskList` Component | Filter tabs (All/Pending/Done), live search, empty states, bulk clear | ✅ Passed |
-| | 5. `TaskItem` Component | Custom checkbox, strikethrough, status badges, inline edit, delete | ✅ Passed |
-| | 6. State Management | React `useState` & `useCallback` with optimistic UI updates | ✅ Passed |
-| | 7. Props Data Passing | Unidirectional data flow between `App` and child components | ✅ Passed |
-| | 8. Instant UI Updates | Added tasks appear instantly; deleted tasks remove immediately | ✅ Passed |
-| **Part B: Backend** | 1. Express Server | Modular Express app with CORS and error middlewares | ✅ Passed |
-| | 2. `GET /tasks` | Retrieves all tasks sorted descending by `createdAt` | ✅ Passed |
-| | 3. `POST /tasks` | Validates title (non-empty, max 150 chars), returns 201 | ✅ Passed |
-| | 4. `PUT /tasks/:id` | Toggles or sets status (`pending`/`completed`) and edits title | ✅ Passed |
-| | 5. `DELETE /tasks/:id` | Validates ObjectId, deletes document, returns 200 | ✅ Passed |
-| | 6. `express.json()` | JSON body parsing middleware enabled | ✅ Passed |
-| | 7. Consistent JSON format | `{ id, title, status, createdAt }` via Mongoose `toJSON` transform | ✅ Passed |
-| | 8. Input Validation | Empty or whitespace-only titles return 400 Bad Request | ✅ Passed |
-| **Part C: Database** | 1. MongoDB Connection | Robust connection with MongoDB Atlas or local MongoDB fallback | ✅ Passed |
-| | 2. Mongoose Schema | Schema with required title, enum status, createdAt index | ✅ Passed |
-| | 3. CRUD Operations | Mongoose model methods (`find`, `create`, `findById`, `findByIdAndDelete`) | ✅ Passed |
-| | 4. Data Persistence | All tasks persist permanently across sessions | ✅ Passed |
-| | 5. ID & Field Validation | MongoDB ObjectId validation before database queries | ✅ Passed |
+- Create, edit, complete, and delete tasks with title validation.
+- Organize tasks by category, priority, and due date.
+- Search, filter, and sort tasks; view completion statistics.
+- Clear completed tasks and export a JSON backup.
+- Persist task data in MongoDB through an Express REST API.
 
 ---
 
@@ -81,9 +66,8 @@ Full-stack MERN task management application.
 ## 📁 Project Directory Structure
 
 ```
-AYETS-TaskFlow_Manager/
+TaskFlow-Manager/
 ├── README.md               # Project documentation & assessment report
-├── README1.md              # Original Job Sheet-1 specifications
 ├── .gitignore              # Ignored files (node_modules, .env, dist)
 │
 ├── client/                 # React Frontend
@@ -126,8 +110,8 @@ AYETS-TaskFlow_Manager/
 
 ### Step 1: Clone and Navigate
 ```bash
-git clone https://github.com/MDMahin2007/AYETS-TaskFlow_Manager.git
-cd AYETS-TaskFlow_Manager
+git clone https://github.com/MDMahin2007/TaskFlow-Manager.git
+cd TaskFlow-Manager
 ```
 
 ---
@@ -345,7 +329,7 @@ As a dedicated MERN stack student, several production-grade improvements were im
 4. **Productivity Metrics**: A dynamic progress bar and statistic counters calculate real-time completion percentages.
 5. **Inline Task Editing**: Users can edit task titles inline by clicking the pencil icon and pressing Enter or Save.
 6. **Toast Feedback System**: Non-blocking toast notifications confirm when tasks are added, updated, completed, or deleted.
-7. **Robust Environment Handling**: Whitespace trimming on CORS origins and multiple fallback connection strings prevent runtime server crashes.
+7. **Environment Configuration**: The frontend API URL and MongoDB connection string are configured through environment variables.
 
 ---
 
@@ -353,9 +337,8 @@ As a dedicated MERN stack student, several production-grade improvements were im
 
 The app's display name is **TaskFlow Manager**. Vercel and Render project/service
 names and generated URLs are managed in their dashboards, not by changing the
-repository files. Set the project/service name to `TaskFlow Manager` (or
-`taskflow-manager` if the provider requires a URL-safe slug). The generated URL
-may differ if that name is already taken.
+repository files. The live frontend link above points to a production deployment;
+use the current production domain shown in Vercel if that deployment URL changes.
 
 - **Render backend:** Set the root directory to `server`, build command to
   `npm install`, and start command to `node index.js`. Configure `MONGO_URI`,
@@ -364,12 +347,10 @@ may differ if that name is already taken.
 - **Vercel frontend:** Set the root directory to `client`, build command to
   `npm run build`, and output directory to `dist`. Set `VITE_API_URL` to the
   actual Render backend URL shown in the Render dashboard, then redeploy.
-- If the Render URL changes, update the fallback URL in `client/src/api.js` and
-  the proxy targets in `client/vite.config.js`. The Vercel frontend URL must
-  not be used as `VITE_API_URL`.
-- The GitHub repository name is separate. To rename it, use **Settings →
-  General → Repository name** (for example, `TaskFlow-Manager`); update the
-  clone URL above after GitHub completes the rename.
+- If the Render URL changes, set Vercel's `VITE_API_URL` to the current Render
+  URL and redeploy. Also update the fallback in `client/src/api.js` and the
+  local proxy targets in `client/vite.config.js` if they are used. The Vercel
+  frontend URL must not be used as `VITE_API_URL`.
 
 ---
 
